@@ -114,6 +114,20 @@ brand-new file.
 file names; if nothing matches, it falls back to BM-25-ranked results from content terms, with
 file-name-token matches (which also surface binaries and images) appended after.
 
+## Benchmarks
+
+Over about 4,800 files from five public repositories (tokio, axum, ratatui, ripgrep and the Rust
+book), every search took under 2 ms. That is 20 queries, 50 times each, on a Ryzen 5 5500X3D
+under WSL2. It measures the search itself, not drawing the results.
+
+To measure it on your own files:
+
+```sh
+cargo run --release --example bench_search -- ~/projects
+```
+
+It builds a temporary index, so your real one is not touched.
+
 ## Problems along the way
 
 Two things stood out during development as worth solving properly rather than living with:
